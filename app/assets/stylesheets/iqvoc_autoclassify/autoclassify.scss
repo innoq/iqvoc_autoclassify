@@ -221,3 +221,54 @@
     }
   }
 }
+
+
+// matches of the autoclassify service, marked in the analysed text
+mark.hl {
+  padding: 0 0.1em;
+  border-radius: 0.2em;
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+// priority scale from important (red) to unimportant (blue), light tints so
+// that the text stays readable. The label type's weight in the service's score:
+// pref 1.0, alt 0.9, hidden 0.85, combination 0.0
+mark.hl-pref        { background-color: #ffcdd2; }
+mark.hl-alt         { background-color: #ffe0b2; }
+mark.hl-hidden      { background-color: #fff9c4; }
+mark.hl-combination { background-color: #bbdefb; }
+mark.hl-other       { background-color: rgba($gray-500, 0.2); }
+
+// matches of other label types while a legend entry is hovered
+mark.hl.is-dimmed {
+  background-color: transparent;
+}
+
+// switched off in the legend
+mark.hl.is-hidden {
+  background-color: transparent;
+  cursor: inherit;
+}
+
+// result hovered (or belonging to the hovered match); bg-primary is
+// !important, hence the same here. The colour comes from uba-bootstrap-theme;
+// the default only applies without it.
+$uba-web-blue: #2C8ABC !default;
+
+.auto-classify-result-item.is-active .auto-classify-result {
+  background-color: $uba-web-blue !important;
+}
+
+.hl-legend {
+  font-size: 0.85rem;
+
+  label {
+    cursor: pointer;
+  }
+
+  .hl {
+    cursor: pointer;
+  }
+}

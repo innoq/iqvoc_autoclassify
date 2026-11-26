@@ -1,4 +1,6 @@
-<h2><%= document.title || t('txt.views.document.no_title') %></h2>
+<%= highlight_legend(document) %>
+
+<h2><%= document.title.present? ? highlighted_document_text(document, 'title') : t('txt.views.document.no_title') %></h2>
 
 <div>
   <h3>
@@ -7,5 +9,5 @@
     <%= t('txt.common.character') %>)
   </h3>
 
-  <div class="plaintext"><%= document.content %></div>
+  <div class="plaintext"><%= highlighted_document_text(document, 'content') %></div>
 </div>

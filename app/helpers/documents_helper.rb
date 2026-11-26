@@ -1,4 +1,39 @@
 module DocumentsHelper
+  # Legend of the match colours: the label types occurring in the document
+  def highlight_legend(document)
+    return unless document.is_a?(Document::Autoclassify2::Plain)
+
+    body = document.api_response_body
+    return unless body.is_a?(Hash)
+
+    present = Array(body['results']).flat_map { |r| Array(r['positions']) }.map { |p| p['matched_label_type'] }.uniq
+    types = ResultHighlighter::LABEL_TYPES.select { |name, _| present.include?(name) }
+    return if types.empty?
+
+    content_tag(:div, class: 'hl-legend mb-2') do
+      safe_join(types.map { |name, key|
+        content_tag(:label, class: 'form-check form-switch form-check-inline', data: { type: key }) do
+          tag.input(type: 'checkbox', role: 'switch', checked: true, class: 'form-check-input') +
+            content_tag(:mark, t(name, scope: 'txt.views.document.show.label_types'), class: "hl hl-#{key}")
+        end
+      })
+    end
+  end
+
+  # Text of a document field ("title" or "content") with the matches of the
+  # autoclassify service marked. Falls back to the plain (escaped) text for
+  # documents without positions, e.g. classic ones.
+  def highlighted_document_text(document, source)
+    text = document.public_send(source)
+    return text unless document.is_a?(Document::Autoclassify2::Plain)
+
+    body = document.api_response_body
+    return text unless body.is_a?(Hash)
+
+    origins = document.classifications.filter_map { |c| c.concept&.origin }
+    ResultHighlighter.new(text, body['results'], source: source, origins: origins).to_html
+  end
+
   def classification_augmentation(document, classifications, classification) # XXX: bad API
     return augmented_classifications(document, classifications)[classification.id]
   end

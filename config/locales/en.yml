@@ -67,6 +67,11 @@ en:
           compare_column_classic: iqvoc_autoclassify only
           compare_column_shared: Found by both
           compare_column_sns: sns-autoclassify only
+          label_types:
+            prefLabel: Preferred label
+            altLabel: Alternative label
+            hiddenLabel: Hidden label
+            usedForCombination: Used for combination
       classification:
         tag_wizard_title: Text&shy;verschlag&shy;wortung
         tag_wizard_desc: Verschlagworten Sie ihre Dokumente mit der Fachsprache des Umweltbundesamtes

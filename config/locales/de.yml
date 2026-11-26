@@ -64,6 +64,11 @@ de:
           show_all: Weitere Ergebnisse
           no_results: Es wurden keine Schlagwörter gefunden
           no_trace: Keine detaillierte Analyse verfügbar
+          label_types:
+            prefLabel: Vorzugsbenennung
+            altLabel: Alternativbenennung
+            hiddenLabel: Verstecktes Label
+            usedForCombination: Benutze Kombination
           compare_results: Vergleichsergebnisse
           compare_unavailable: Für diesen Text sind keine sns-autoclassify-Ergebnisse verfügbar.
           compare_summary_classic: "%{count} nur autoclassify"
