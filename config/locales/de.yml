@@ -64,6 +64,29 @@ de:
           show_all: Weitere Ergebnisse
           no_results: Es wurden keine Schlagwörter gefunden
           no_trace: Keine detaillierte Analyse verfügbar
+          score_details:
+            score: Score
+            weight: Gewicht
+            impact: Beitrag
+            found_as:
+              one: Gefunden als
+              other: "%{count}× gefunden als"
+            signals:
+              label_type: Art der Benennung
+              specificity: Spezifität
+              frequency: Häufigkeit
+              title: Titel
+              named_entity: Eigenname
+            descriptions:
+              label_type: "Treffer über: %{type}"
+              specificity:
+                one: Benennung mit einem Wort
+                other: Benennung mit %{count} Wörtern
+              frequency:
+                one: "%{count} Treffer in %{total} Wörtern"
+                other: "%{count} Treffer in %{total} Wörtern"
+              title: Auch im Titel gefunden
+              named_entity: "Treffer in einem Eigennamen (%{type}: %{text}), Abzug"
           label_types:
             prefLabel: Vorzugsbenennung
             altLabel: Alternativbenennung

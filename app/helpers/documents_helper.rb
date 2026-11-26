@@ -1,4 +1,39 @@
 module DocumentsHelper
+  # The service's result (score, score_trace, positions) for a concept, from the
+  # response stored with the document. nil for documents without one.
+  def autoclassify_result(document, origin)
+    return unless document.is_a?(Document::Autoclassify2::Plain)
+
+    body = document.api_response_body
+    return unless body.is_a?(Hash)
+
+    Array(body['results']).find { |r| ResultHighlighter.concept_origin(r['uri']) == origin }
+  end
+
+  # What a signal of the score trace saw, in words
+  def score_signal_description(trace)
+    scope = 'txt.views.document.show.score_details.descriptions'
+    case trace['signal']
+    when 'label_type'
+      t('label_type', scope: scope,
+        type: t(trace['matched_label_type'].to_s, scope: 'txt.views.document.show.label_types', default: trace['matched_label_type'].to_s))
+    when 'specificity'
+      t('specificity', scope: scope, count: trace['token_length'].to_i)
+    when 'frequency'
+      t('frequency', scope: scope, count: trace['match_count'].to_i, total: trace['total_tokens'].to_i)
+    when 'title'
+      t('title', scope: scope)
+    when 'named_entity'
+      t('named_entity', scope: scope, type: trace['entity_type'].to_s, text: trace['entity_text'].to_s)
+    else
+      ''
+    end
+  end
+
+  def score_signal_name(trace)
+    t(trace['signal'], scope: 'txt.views.document.show.score_details.signals', default: trace['signal'].to_s)
+  end
+
   # Legend of the match colours: the label types occurring in the document
   def highlight_legend(document)
     return unless document.is_a?(Document::Autoclassify2::Plain)

@@ -12,4 +12,7 @@
       <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
     <% end %>
   </span>
+
+  <% result = autoclassify_result(@document, classification.concept.origin) %>
+  <%= render 'documents/score_details', result: result if result && result['score_trace'].present? %>
 </li>

@@ -30,5 +30,8 @@
     "iqvoc": "github:innoq/iqvoc",
     "iqvoc_compound_forms": "github:innoq/iqvoc_compound_forms",
     "iqvoc_skosxl": "github:innoq/iqvoc_skosxl"
+  },
+  "peerDependencies": {
+    "bootstrap": "^5.3.3"
   }
 }

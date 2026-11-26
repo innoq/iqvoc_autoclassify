@@ -67,6 +67,29 @@ en:
           compare_column_classic: iqvoc_autoclassify only
           compare_column_shared: Found by both
           compare_column_sns: sns-autoclassify only
+          score_details:
+            score: Score
+            weight: Weight
+            impact: Contribution
+            found_as:
+              one: Found as
+              other: "%{count}× found as"
+            signals:
+              label_type: Label type
+              specificity: Specificity
+              frequency: Frequency
+              title: Title
+              named_entity: Named entity
+            descriptions:
+              label_type: "Matched via: %{type}"
+              specificity:
+                one: Label with one word
+                other: Label with %{count} words
+              frequency:
+                one: "%{count} match in %{total} words"
+                other: "%{count} matches in %{total} words"
+              title: Also found in the title
+              named_entity: "Match inside a named entity (%{type}: %{text}), deduction"
           label_types:
             prefLabel: Preferred label
             altLabel: Alternative label

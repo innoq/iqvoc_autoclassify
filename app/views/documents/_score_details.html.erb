@@ -1,0 +1,46 @@
+<%# Details of the service's score for one result; shown on hover by CSS %>
+<% traces = Array(result['score_trace']) %>
+<% positive = traces.select { |trace| trace['score_impact'].to_f > 0 } %>
+<% texts = Array(result['positions']).map { |position| position['matched_text'] }.compact.uniq.first(6) %>
+<div class="result-details" role="tooltip">
+  <div class="result-details-header">
+    <strong><%= result['pref_label'] %></strong>
+    <span class="result-details-score"><%= t('txt.views.document.show.score_details.score') %> <%= number_with_precision(result['score'], precision: 4) %></span>
+  </div>
+
+  <div class="result-details-bar" aria-hidden="true">
+    <% positive.each do |trace| %>
+      <span class="score-signal-<%= trace['signal'] %>" style="width: <%= (trace['score_impact'].to_f * 100).round(1) %>%"></span>
+    <% end %>
+  </div>
+
+  <table class="result-details-table">
+    <thead>
+      <tr>
+        <th></th>
+        <th><%= t('txt.views.document.show.score_details.weight') %></th>
+        <th><%= t('txt.views.document.show.score_details.impact') %></th>
+      </tr>
+    </thead>
+    <tbody>
+      <% traces.each do |trace| %>
+        <tr>
+          <td>
+            <span class="score-swatch score-signal-<%= trace['signal'] %>"></span>
+            <strong><%= score_signal_name(trace) %></strong>
+            <div class="result-details-hint"><%= score_signal_description(trace) %></div>
+          </td>
+          <td class="num"><%= number_with_precision(trace['weight'].to_f * 100, precision: 0) %>&nbsp;%</td>
+          <td class="num"><%= number_with_precision(trace['score_impact'], precision: 4) %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+
+  <% if texts.any? %>
+    <div class="result-details-hint">
+      <%= t('txt.views.document.show.score_details.found_as', count: result['match_count'].to_i) %>:
+      <%= texts.map { |text| "„#{text}“" }.join(', ') %>
+    </div>
+  <% end %>
+</div>

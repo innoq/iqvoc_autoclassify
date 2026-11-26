@@ -85,6 +85,6 @@ class ResultHighlighter
 
   def tooltip_line(span)
     type = I18n.t(span.type, scope: 'txt.views.document.show.label_types', default: span.type)
-    "#{span.label} (#{format('%.2f', span.score)}) · #{type}"
+    "#{span.label} (#{format('%.4f', span.score)}) · #{type}"
   end
 end
